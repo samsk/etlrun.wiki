@@ -1,0 +1,8 @@
+h1. Filtering Drivers
+
+Filtering drivers provide raw text modification before conversion. It is possible to hook filtering drivers to only specific content type (ie. text/html)
+and optionally also to specific URL or URL part.
+
+h2. rulez
+
+    Simple rule based filtering driver using regexp for text modifications.
