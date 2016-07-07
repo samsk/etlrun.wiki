@@ -1,0 +1,52 @@
+h1. Embed
+
+Provides ability to embed various resources (ETL Requests, XML Documents, etc...) within XML Document.
+
+
+h2. Namespace
+
+<pre>
+   http://etl.dob.sk/embed
+</pre>
+
+h2. XML Structure
+
+First child element of the root element is resource that should be embeded.
+
+h3. @id
+
+ETL Request unique attribute specifying unique name for given resource.
+
+
+h2. Example
+
+This request fetches in group two embeded resources (res1 and res2) and applies null transformation on them:
+
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<trans:transform xmlns:trans="http://etl.dob.sk/transform"
+                 xmlns:url="http://etl.dob.sk/url"
+                 xmlns:embed="http://etl.dob.sk/embed"
+                 stylesheet="null:NULL">
+    <group:group xmlns:group="http://etl.dob.sk/group">
+        <url:url>embed://res1</url:url>
+        <url:url>embed://res2</url:url>
+    </group:group>
+
+    <!-- embeded resources -->
+    <embed:embed id="res1"><kocka>hi</kocka></embed:embed>
+    <embed:embed id="res2"><kocka>hello</kocka></embed:embed>
+</trans:transform>
+</pre>
+
+What will return this response:
+
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<etl:data xmlns:etl="http://etl.dob.sk/etl" etl:_driver="transform" etl:reqid="1365893783">
+  <etl:data xmlns:etl="http://etl.dob.sk/etl" etl:_driver="group" etl:reqid="1365893783">
+    <kocka>hi</kocka>
+    <kocka>hello</kocka>
+  </etl:data>
+</etl:data>
+</pre>
