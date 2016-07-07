@@ -1,0 +1,97 @@
+h1. App
+
+App driver provides simplified CLI interface for parametrizing requests according to input parameters.
+
+h2. Namespace
+
+<pre>
+   http://etl.dob.sk/app
+</pre>
+
+
+h2. XML Structure
+
+h3. req
+
+Request node contains request that should be modified and afterwards executed.
+Within request *@app:inject* attributes are are sought, and nodes with these attributes are replaced/appended with value
+of parameter whose name is defined in *@app:inject* attribute.
+
+Modification possibilities:
+
+  * <parameter>
+  Text value of affected node will be replaced with value of given parameter.
+
+  * <parameter>+
+  Parameter value will be appended to text value of affected node.
+
+  * @<parameter>
+  Value of attribute, that has same name as given parameter will be replaced.
+
+  * @<parameter>+
+  Parameter value will be appended to value of attribute that has the same name.
+
+
+h3. url
+
+This is alternative to *req* defining ETL URL, that should be fetched and afterward parametrized.
+
+h3. conf *multiple*
+
+Modifies internal ETL configuration parameters.
+
+Attributes:
+
+   * @name
+     Specifies configuration key to be modified.
+
+h3. arg *multiple*
+
+Defines application arguments, their description and optional default value.
+
+Attributes:
+
+   * @name
+     Command line parameter name.
+
+   * @desc
+     Optional parameter description, that might be used for generating usage text.
+
+   * @default
+     Default value for given parameter.
+
+
+h2. Example
+
+Input request:
+<pre>
+   <?xml version="1.0" encoding="utf-8"?>
+   <app:app xmlns:app="http://etl.dob.sk/app"
+                xmlns:etl="http://etl.dob.sk/etl"
+                xmlns:u="http://etl.dob.sk/url"
+                xmlns:tr="http://etl.dob.sk/transform">
+
+   <app:conf name="driver.http.agent">Googlebot</app:conf>
+   <app:req>
+           <tr:transform etl:norefetch="1" app:inject="@stylesheet+" stylesheet="xslt:">
+                <u:url app:inject="url" etl:cache="1 hour"/>
+           </tr:transform>
+   </app:req>
+   </app:app>
+
+</pre>
+
+Started with parameters:
+
+<pre>
+    stylesheet="file://sk.grafton.xsl" url="http://www.grafton.sk/ponuka-prace/svet-financii-vam-otvara-svoje-brany-anglicky-a-holandsky-jazyk-bratislava-12545/"
+</pre>
+
+Will be modified and executed as:
+
+<pre>
+   <?xml version="1.0"?>
+   <tr:transform etl:norefetch="1" app:inject="@stylesheet+" stylesheet="xslt:file://sk.grafton.xsl">
+      <u:url app:inject="url" etl:cache="1 hour">http://www.grafton.sk/ponuka-prace/svet-financii-vam-otvara-svoje-brany-anglicky-a-holandsky-jazyk-bratislava-12545/</u:url>
+   </tr:transform>
+</pre>
