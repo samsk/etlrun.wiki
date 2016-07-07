@@ -1,0 +1,40 @@
+h1. ETL
+
+ETL tool is proof-of-concept implementation of Extract-Transform-Load system, using self-reprocessing XML pipeline.
+
+h2. Features
+
+ETL kernel implementation is very simple
+
+* kernel speaks only XML (+ using url object for simplified requests)
+* any response is (must be) XML
+* kernel can cache *any* request (as configured or request by driver)
+* input/output is provided to kernel via separate [[Drivers]] (microkernel paradigm)
+* any non-XML input is automatically converted to XML via separate [[Conversion Drivers]]
+* processing driver is chosen by XML request by its unique namespace or url schema (reverse dependency injection)
+* request are automatically reprocessed within kernel if possible
+* attachments can be added to request (XML snippets that will survive driver processing)
+
+h2. Basic Technologies
+
+* perl (for quick implementation)
+* XML (easy to read, easy to understand, easy but maybe slow to process)
+* XSLT (XML transformation technology) and XPath
+
+h2. ETL processing basics
+
+* [[Architecture]]
+* [[Execution]]
+* [[Drivers]]
+* [[Conversion Drivers]]
+* [[Filtering Drivers]]
+* [[Transformation Drivers]]
+* [[Cache Drivers]]
+* [[Reactor Drivers]]
+
+
+h2. How-To
+
+* [[Writing ETL configs]]
+* [[Debug and Trace]]
+
