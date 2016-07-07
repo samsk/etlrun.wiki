@@ -1,0 +1,102 @@
+h1. Debug and Trace
+
+h2. Debug
+
+ETL provides unified interface for debug logging at various verbosity levels. There are actually 5 debuging levels known,
+but various drivers might provide more debugging in formations at even higher verbosity levels.
+
+*etlrun* script provides *-D* parameter for setting debug logging to specific level.
+
+h3. Example
+
+Debug level 1:
+<pre>
+$ ~/bin/etlrun duckduckgo-zeroclick.app q=solr -oe -D 1
+driver::file::process - openning file './duckduckgo-zeroclick.app'
+<?xml version="1.0" encoding="utf-8"?>
+<result xmlns:etl="http://etl.dob.sk/etl">
+Solr is an open source enterprise search platform from the Apache Lucene project.
+More at Wikipedia  |  Official site: lucene.apache.org
+</result>
+</pre>
+
+Debug level 2:
+<pre>
+ $ ~/bin/etlrun duckduckgo-zeroclick.app q=solr -oe -D 2
+core::kernel::process(1365894266) - processing with file
+driver::file::process - openning file './duckduckgo-zeroclick.app'
+core::kernel::process() - reprocessing 'http://etl.dob.sk/app'
+core::kernel::process(1365894266) - processing with app
+core::kernel::process(1365894266) - processing with transform
+core::kernel::process(1365894266) - processing with http
+driver::http::lwp fetching url 'https://duckduckgo.com/?&q=solr'
+core::kernel::process(1365894266) - processing with embed
+core::kernel::process() - reprocessing 'http://www.w3.org/1999/XSL/Transform'
+core::kernel::process() - no driver found for 'http://www.w3.org/1999/XSL/Transform'
+core::kernel::process() - no result from reprocessing
+<?xml version="1.0" encoding="utf-8"?>
+<result xmlns:etl="http://etl.dob.sk/etl">
+Solr is an open source enterprise search platform from the Apache Lucene project.
+More at Wikipedia  |  Official site: lucene.apache.org
+</result>
+</pre>
+
+Debug level 3:
+<pre>
+$ ~/bin/etlrun duckduckgo-zeroclick.app q=solr -oe -D 3
+core::kernel::process(1365894315)
+core::kernel::process(1365894315) - processing with file
+core::kernel::process() - call driver::file::process(1365894315, doc, <REQ>, <PARAMS>)
+driver::file::process(1365894315, <DOC>, 0x7f089ca3be30)
+driver::file::process - openning file './duckduckgo-zeroclick.app'
+core::convert::convert(1365894315, <DATA>, unknown)
+core::convert::convert() - call convert::unknown::from(1365894315, <DATA>, ???)
+core::convert::convert() - call convert::text::xml::from(1365894315, <DATA>, ???)
+core::kernel::process() - reprocessing 'http://etl.dob.sk/app'
+core::kernel::process(1365894315)
+core::cache::fetch(948abe2d60f76101740087825f152f7a11d2acfe, 1365894315, 0)
+core::kernel::process(1365894315) - processing with app
+core::kernel::process() - call driver::app::process(1365894315, doc, <REQ>, <PARAMS>)
+driver::app::process(1365894315, <DOC>, 0x7f089ca54f58)
+core::kernel::process(1365894315)
+core::cache::fetch(475e1ae4cae5ae4590052b2df5e30c36e3b3a835, 1365894315, 0)
+core::kernel::process(1365894315) - processing with transform
+core::kernel::process() - call driver::transform::process(1365894315, doc, <REQ>, <PARAMS>)
+driver::transform::process(1365894315, <DOC>, 0x7f089ca90e18)
+core::kernel::process(1365894315)
+core::cache::fetch(999ead006cec0cb99c8a19bbfc83fedc541d5cfe, 1365894315, 0)
+core::kernel::process(1365894315) - processing with http
+core::kernel::process() - call driver::http::process(1365894315, doc, <REQ>, <PARAMS>)
+driver::http::process(1365894315, <DOC>, 0x7f089caa4698)
+driver::http::fetch() - call driver::http::lwp::retrieve(HASH(0x7f089cad9fb0), https://duckduckgo.com/, 2)
+driver::http::lwp fetching url 'https://duckduckgo.com/?&q=solr'
+core::convert::convert(1365894315, <DATA>, text/html)
+core::convert::convert() - call convert::text::html::from(1365894315, <DATA>, https://duckduckgo.com/)
+convert::text::html::from() - call convert::text::html::tidy::parse(<DATA>, https://duckduckgo.com/)
+core::cache::store(999ead006cec0cb99c8a19bbfc83fedc541d5cfe, <DATA>, 1365894317, 1365894316, 0)
+transform::xslt::apply(1365894315, 0x7f089d35bcc8, <DATA>, embed://duckduckgo.xsl, <PARAMS>)
+core::kernel::process(1365894315)
+core::cache::fetch(1bddcb1ecac73065c3ca45321df7ac792c557226, 1365894316, 0)
+core::kernel::process(1365894315) - processing with embed
+core::kernel::process() - call driver::embed::process(1365894315, doc, <REQ>, <PARAMS>)
+driver::embed::process(1365894315, <DOC>, 0x7f089d36a078)
+core::kernel::process() - reprocessing 'http://www.w3.org/1999/XSL/Transform'
+core::kernel::process(1365894315)
+core::kernel::process() - no driver found for 'http://www.w3.org/1999/XSL/Transform'
+core::kernel::process() - no result from reprocessing
+<?xml version="1.0" encoding="utf-8"?>
+<result xmlns:etl="http://etl.dob.sk/etl">
+Solr is an open source enterprise search platform from the Apache Lucene project.
+More at Wikipedia  |  Official site: lucene.apache.org
+</result>
+</pre>
+
+
+h2. Trace
+
+ETL provides exact tracing of each executed ETL Request, received ETL Response or each modification of processed message.
+
+*etlrun* script provides *-T* and *-TT* parameters that enable tracing to directory passed as argument to this parameter. While *-T*
+provides simple linear tracing model, with *-TT* stacked traces will be generated.
+Stacked tracing provides a little more insight in how ETL Message is passed via ETL Kernel at various execution stages, but might be a little
+bit confusing because of unlinearity of generated trace directory structure.
