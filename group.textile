@@ -1,0 +1,85 @@
+h1. Group
+
+This driver extends functionality of ETL with sequential processing of multiple requests.
+
+h2. Namespace
+
+<pre>
+   http://etl.dob.sk/group
+</pre>
+
+h2. XML Structure
+
+Each XML element child of processed root node is executed as ETL Request and its response is appended to response of the group driver as is.
+There is no error checking performed, and every request is always processed.
+
+h2. Example
+
+
+Input request:
+<pre>
+    <group:group xmlns:group="http://etl.dob.sk/group"
+                 xmlns:u="http://etl.dob.sk/url"
+                 xmlns:f="http://etl.dob.sk/file">
+        
+        <u:url>http://tmp.dob.sk/</u:url>               <!-- fetch data from tmp.dob.sk -->
+        <f:file>/etc/fstab</f:file>                     <!-- and append /etc/fstab -->
+    </group:group>
+</pre>
+
+returns:
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<etl:data xmlns:etl="http://etl.dob.sk/etl" etl:_driver="group" etl:reqid="1365887364">
+  <!-- RESPONSE #1 -->
+  <html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+      <title>Index of /</title>
+      <base href="http://tmp.dob.sk/"/>
+    </head>
+    <body bgcolor="white">
+      <h1>Index of /</h1>
+      <hr/>
+      <pre><a href="../">../</a><a href="db/">db/</a>                                                18-Oct-2009 19:14                   -
+<a href="eos/">eos/</a>                                               01-Jun-2011 08:21                   -
+<a href="eclipse-lowmem.ini">eclipse-lowmem.ini</a>                                 02-Mar-2012 12:41                1296
+<a href="eclipse.ini">eclipse.ini</a>                                        04-Sep-2012 07:05                1316
+<a href="f1.jpg">f1.jpg</a>                                             27-May-2012 15:23               26678
+<a href="f1.png">f1.png</a>                                             27-May-2012 15:23              181307
+<a href="kernel_panic.tar.gz">kernel_panic.tar.gz</a>                                01-Oct-2009 11:19                 588
+<a href="nytprof">nytprof</a>                                            12-Jan-2013 18:02                  45
+<a href="opall.pl">opall.pl</a>                                           23-Apr-2008 12:33                 677
+<a href="t1.txt">t1.txt</a>                                             05-May-2010 20:43                  18
+<a href="t1.xml">t1.xml</a>                                             05-May-2010 20:38                  67
+<a href="t2.json">t2.json</a>                                            08-Dec-2012 21:02               40937
+<a href="x.xml">x.xml</a>                                              28-Nov-2012 12:47                8477
+</pre>
+      <hr/>
+    </body>
+  </html>
+
+  <!-- RESPONSE #2 -->
+  <etl:err xmlns:etl="http://etl.dob.sk/etl" etl:reqid="1365887364" etl:driver="core::convert" etl:code="500" etl:norefetch="1" etl:nocache="1" etl:source="/home/sam/bin/etl-dev/bin/../modules/core/convert.pm:127">
+    <etl:msg><![CDATA[could not identify content type]]></etl:msg>
+    <etl:req>
+      <etl:data etl:_driver="file" etl:reqid="1365887364" xml:base="file:///etc/fstab" etl:src="../../../../..//etc/fstab" etl:ts="1365151295" etl:ct="unknown"><![CDATA[# root
+/dev/xvda1      /                       ext4    defaults,barrier=0,noatime,errors=remount-ro    0 1
+/dev/xvda2      /mnt/data               xfs     defaults,noatime,nodiratime,nobarrier,logbufs=8 0 2
+
+# virtual
+tmpfs           /tmp                    tmpfs   defaults,size=2G,noatime,nodiratime,mode=1777,nosuid    0 0
+devpts          /dev/pts                devpts  gid=5,mode=620                  0 0
+proc            /proc                   proc    defaults                        0 0
+
+# swap
+/swap           swap                    swap    defaults,pri=0                  0 0
+]]></etl:data>
+    </etl:req>
+    <etl:_code><![CDATA[500]]></etl:_code>
+    <etl:driver><![CDATA[convert::unknown]]></etl:driver>
+  </etl:err>
+</etl:data>
+
+Response consist of valid ETL Response that contains data fetched from http://tmp.dob.sk and an ETL Exception that occurred because there has not been found any valid conversion for input data file /etc/fstab.
+
+</pre>
