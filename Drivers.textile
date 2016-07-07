@@ -1,0 +1,130 @@
+h1. Drivers
+
+Each ETL driver implements one specific functionality and provides driver specific API (in XML) for using it.
+
+h2. List of drivers
+
+h3. [[adapt]]
+
+   Adapts input XML Request according to specified rules (subtree conversion, element renaming..).
+   *NAMESPACE:* http://etl.dob.sk/adapt
+   *PREFIX:* adapt
+
+h3. [[app]]
+
+   Provides CLI interface for command line based request configuration.
+   *NAMESPACE:* http://etl.dob.sk/app
+   *PREFIX:* app
+
+h3. [[db]] _iterate_
+
+   Database driver for querying and manipulating database (database independent).
+   *NAMESPACE:* http://etl.dob.sk/dmlquery
+   *PREFIX:* db
+   *RESPONSE NAMESPACE:* http://etl.dob.sk/dmlquery/response
+
+h3. [[embed]]
+
+   Provides resource embedding capabilities for any XML Request within request itself.
+   *NAMESPACE:* http://etl.dob.sk/embed
+   *PREFIX:* embed
+   *URL SCHEMA:* embed
+
+
+h3. [[file]]
+
+   Provides document fetching from local file system.
+   *NAMESPACE:* http://etl.dob.sk/file
+   *PREFIX:* file
+   *URL SCHEMA:* file
+
+h3. [[group]]
+
+   Provides execution of multiple ETL Requests at once.
+   *NAMESPACE:* http://etl.dob.sk/group
+   *PREFIX:* group
+
+h3. [[group/parallel]]
+
+   Similar to *group* driver, but ETL Request are executed in parallel.
+   *NAMESPACE:* http://etl.dob.sk/group/parallel
+   *PREFIX:* group
+
+h3. [[http]]
+
+   Provides document fetching over HTTP/HTTPS protocol.
+   *NAMESPACE:* http://etl.dob.sk/http
+   *PREFIX:* http
+   *URL SCHEMA:* http https
+
+
+h3. [[iterate]]
+
+   Meta driver providing iteration functionality for drivers supporting iterate extension.
+   *NAMESPACE:* http://etl.dob.sk/iterate
+   *PREFIX:* iterate
+
+h3. [[lock]]
+
+   Provide soft and hard locking.
+   *NAMESPACE:* http://etl.dob.sk/lock
+   *PREFIX:* lock
+
+h3. [[null]]
+
+   Returns empty ETL Respose.
+   *NAMESPACE:* http://etl.dob.sk/null
+   *PREFIX:* null
+
+h3. [[pcp]]
+
+   Pre-compilation driver.
+   *NAMESPACE:* http://etl.dob.sk/pcp
+   *PREFIX:* pcp
+
+
+h3. [[stdin]]
+
+   Reads documents from STDIN.
+   *NAMESPACE:* http://etl.dob.sk/stdin
+   *PREFIX:* stdin
+   *URL SCHEMA:* stdin
+
+h3. [[transform]]
+
+   Provides document transformation functionality via [[Transformation Drivers]]
+   *NAMESPACE:* http://etl.dob.sk/transform
+   *PREFIX:* stdin
+
+h3. [[url]]
+
+   Executes given URL.
+   *NAMESPACE:* http://etl.dob.sk/url
+   *PREFIX:* url
+
+h3. [[util/echo]]
+
+   Write something to STDOUT.
+   *NAMESPACE:* http://etl.dob.sk/util#echo
+   *PREFIX:* echo
+
+h3. [[util/procname]]
+
+   Process name modifying driver
+   *NAMESPACE:* http://etl.dob.sk/util#procname
+   *PREFIX:* procname
+
+h3. [[util/sleep]]
+
+   Sleep with randomization.
+   *NAMESPACE:* http://etl.dob.sk/util#sleep
+   *PREFIX:* sleep
+
+
+h2. Obsolete drivers
+
+h3. [[etlp]]
+
+   Obsolete driver combining groupping and transformation functionality into one.
+   *NAMESPACE:* http://etl.dob.sk/etlp
+   *PREFIX:* etlp
