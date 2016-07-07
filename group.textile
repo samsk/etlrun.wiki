@@ -17,17 +17,19 @@ h2. Example
 
 
 Input request:
+
 <pre>
     <group:group xmlns:group="http://etl.dob.sk/group"
                  xmlns:u="http://etl.dob.sk/url"
                  xmlns:f="http://etl.dob.sk/file">
         
-        <u:url>http://tmp.dob.sk/</u:url>               <!-- fetch data from tmp.dob.sk -->
+        <u:url>http://test.url/</u:url>               <!-- fetch data from test.url/ -->
         <f:file>/etc/fstab</f:file>                     <!-- and append /etc/fstab -->
     </group:group>
 </pre>
 
 returns:
+
 <pre>
 <?xml version="1.0" encoding="utf-8"?>
 <etl:data xmlns:etl="http://etl.dob.sk/etl" etl:_driver="group" etl:reqid="1365887364">
@@ -53,7 +55,6 @@ returns:
 <a href="t1.xml">t1.xml</a>                                             05-May-2010 20:38                  67
 <a href="t2.json">t2.json</a>                                            08-Dec-2012 21:02               40937
 <a href="x.xml">x.xml</a>                                              28-Nov-2012 12:47                8477
-</pre>
       <hr/>
     </body>
   </html>
@@ -79,7 +80,6 @@ proc            /proc                   proc    defaults                        
     <etl:driver><![CDATA[convert::unknown]]></etl:driver>
   </etl:err>
 </etl:data>
-
-Response consist of valid ETL Response that contains data fetched from http://tmp.dob.sk and an ETL Exception that occurred because there has not been found any valid conversion for input data file /etc/fstab.
-
 </pre>
+
+Response consist of valid ETL Response that contains data fetched from http://test.url and an ETL Exception that occurred because there has not been found any valid conversion for input data file /etc/fstab.
