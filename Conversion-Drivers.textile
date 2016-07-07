@@ -1,0 +1,20 @@
+h1. Conversion Drivers
+
+All conversion driver convert input data to their XML representation.
+
+h2. [[application/json]]
+
+h2. [[application/pdf]]
+
+    Conversion plugins:
+* pdftohtmlEX
+* pdftohtml
+
+h2. [[text/html]]
+
+    Conversion plugins:
+* tidy
+* tidyp
+* html5lib
+
+h2. [[text/xml]]
